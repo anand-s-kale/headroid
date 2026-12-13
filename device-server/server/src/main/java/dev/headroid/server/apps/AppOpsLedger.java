@@ -109,9 +109,11 @@ public final class AppOpsLedger {
     }
 
     /**
-     * Reads the package-level mode of {@code op} from {@code cmd appops get <pkg> <op>} output, or {@code "default"}
-     * when the package has no explicit mode for it. Uid-level lines ({@code Uid mode: ...}) are ignored: headroid only
-     * sets package modes.
+     * Reads the package-level mode of {@code op} from {@code cmd appops get <pkg> <op>} output, or {@code "allow"}
+     * when the package has no explicit mode for it: that is the default mode of the ops headroid mutes (PLAY_AUDIO,
+     * VIBRATE). It must not be {@code "default"}: Android stores that as a mode of its own and plays and vibrates
+     * only on {@code allow}, so restoring it leaves the app silent. Uid-level lines ({@code Uid mode: ...}) are
+     * ignored: headroid only sets package modes.
      */
     public static String parseMode(String op, String output) {
         if (output != null) {
@@ -127,7 +129,7 @@ public final class AppOpsLedger {
                 }
             }
         }
-        return "default";
+        return "allow";
     }
 
     /**
