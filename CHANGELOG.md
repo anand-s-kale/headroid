@@ -3,6 +3,8 @@
 All notable changes are recorded here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+## [0.1.0a6] - 2026-12-29
 ### Fixed
 - An app muted by headroid gets its sound and vibration back when the session ends. An app with no `PLAY_AUDIO` /
   `VIBRATE` mode of its own was restored to `default`, and Android plays and vibrates only on `allow`, so the app
