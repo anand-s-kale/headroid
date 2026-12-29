@@ -58,8 +58,9 @@ public class AppOpsLedgerTest {
     public void parseModeReadsPackageLine() {
         Assert.assertEquals("allow", AppOpsLedger.parseMode("PLAY_AUDIO", "PLAY_AUDIO: allow; time=+1m2s ago\n"));
         Assert.assertEquals("ignore", AppOpsLedger.parseMode("VIBRATE", "Uid mode: VIBRATE: allow\nVIBRATE: ignore\n"));
-        Assert.assertEquals("default", AppOpsLedger.parseMode("VIBRATE", "Uid mode: VIBRATE: allow\n"));
-        Assert.assertEquals("default", AppOpsLedger.parseMode("PLAY_AUDIO", "No operations.\n"));
+        Assert.assertEquals("allow", AppOpsLedger.parseMode("VIBRATE", "Uid mode: VIBRATE: ignore\n"));
+        Assert.assertEquals("allow", AppOpsLedger.parseMode("PLAY_AUDIO", "No operations.\nDefault mode: allow\n"));
+        Assert.assertEquals("allow", AppOpsLedger.parseMode("PLAY_AUDIO", "No operations.\n"));
     }
 
     @Test
